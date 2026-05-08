@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MBK Cardetailing – Premium Autopflege Weinheim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ADMIN-PANEL: 5x auf das Logo klicken → Passwort-Feld  ║
+  ║  Standard-Passwort: MBK2026                             ║
+  ║  Passwort ändern: Suche nach ADMIN_PASSWORD unten       ║
+  ║                                                          ║
+  ║  E-MAIL (Formspree):                                    ║
+  ║  1. formspree.io → Account → New Form                  ║
+  ║  2. E-Mail: mbkcardetailing@gmail.com                   ║
+  ║  3. ID einsetzen bei: FORMSPREE_ID_HIER                 ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+
+<style>
+:root{
+  --gold:#B8962E;--gold-l:#D4AE4A;
+  --black:#1C1C1C;--white:#FFF;
+  --cream:#F9F7F4;--border:#E5E0D8;
+  --gray:#6B6B6B;
+  --green:#2D7D46;--green-l:#E8F5ED;
+  --red:#C0392B;--red-l:#FDECEB;
+  --orange:#C46A00;--orange-l:#FEF3E2;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Josefin Sans',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;letter-spacing:.1em;color:var(--black);text-decoration:none;cursor:pointer;user-select:none;}
+.logo span{color:var(--gold);}
+.ham{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+.ham span{display:block;width:24px;height:2px;background:var(--black);transition:all .35s;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ─── SLIDE MENU ─── */
+.smenu{position:fixed;top:68px;right:0;bottom:0;width:300px;background:var(--white);border-left:1px solid var(--border);z-index:490;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);padding:36px;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(28,28,28,.08);}
+.smenu.open{transform:translateX(0);}
+.smenu a{display:block;text-decoration:none;color:var(--black);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;font-weight:300;padding:17px 0;border-bottom:1px solid var(--border);transition:color .3s;cursor:pointer;}
+.smenu a:hover{color:var(--gold);}
+.smenu .mcta{margin-top:24px;background:var(--black);color:var(--white)!important;text-align:center;padding:14px!important;border:none!important;font-weight:600!important;letter-spacing:.22em;transition:background .3s!important;}
+.smenu .mcta:hover{background:var(--gold)!important;}
+.mfooter{margin-top:auto;padding-top:28px;font-size:.62rem;color:var(--gray);letter-spacing:.08em;line-height:2.1;}
+.movl{position:fixed;inset:0;z-index:480;display:none;}
+.movl.active{display:block;}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:68px;overflow:hidden;}
+.hl{display:flex;flex-direction:column;justify-content:center;padding:80px 60px;background:var(--cream);}
+.hbadge{display:inline-flex;align-items:center;gap:12px;font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.hbadge::before{content:'';width:28px;height:1px;background:var(--gold);}
+.htitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,5rem);line-height:1.05;font-weight:300;}
+.htitle strong{display:block;font-weight:700;color:var(--gold);}
+.hsub{margin-top:18px;font-size:.75rem;color:var(--gray);line-height:1.9;max-width:400px;font-weight:300;}
+.hbtns{margin-top:38px;display:flex;gap:12px;flex-wrap:wrap;}
+.hr{background-size:cover;background-position:center;position:relative;}
+.hr::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--cream) 0%,transparent 30%);}
+
+/* ─── BUTTONS ─── */
+.bp{background:var(--black);color:var(--white);padding:14px 34px;font-family:'Josefin Sans';font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;text-decoration:none;border:2px solid var(--black);transition:all .3s;cursor:pointer;display:inline-block;}
+.bp:hover{background:var(--gold);border-color:var(--gold);}
+.bs{background:transparent;color:var(--black);padding:14px 34px;font-family:'Josefin Sans';font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:300;text-decoration:none;border:2px solid var(--border);transition:all .3s;cursor:pointer;display:inline-block;}
+.bs:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ─── SECTIONS ─── */
+section{padding:96px 60px;}
+.sl{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.sl::after{content:'';flex:0 0 36px;height:1px;background:var(--gold);}
+.sh{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.1;}
+.sh em{font-style:italic;color:var(--gold);}
+.sp{margin-top:14px;font-size:.74rem;color:var(--gray);line-height:1.9;max-width:500px;font-weight:300;}
+
+/* ─── LEISTUNGEN ─── */
+#leistungen{background:var(--white);scroll-margin-top:68px;}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:56px;}
+.lc{background:var(--white);padding:40px 32px;cursor:pointer;transition:background .3s;position:relative;overflow:hidden;}
+.lc:hover{background:var(--cream);}
+.lc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.lc:hover::after{transform:scaleX(1);}
+.ln{font-size:.6rem;letter-spacing:.35em;color:var(--gold);margin-bottom:16px;}
+.lname{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;margin-bottom:12px;line-height:1.2;}
+.ldesc{font-size:.71rem;color:var(--gray);line-height:1.85;font-weight:300;margin-bottom:22px;}
+.lpreis{font-size:1.05rem;font-weight:600;}
+.lpreis small{font-size:.6rem;color:var(--gray);font-weight:300;letter-spacing:.15em;}
+.lcta{margin-top:16px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;}
+.lcta::after{content:'→';transition:transform .3s;}
+.lc:hover .lcta::after{transform:translateX(5px);}
+
+/* ─── GALERIE ─── */
+#galerie{background:var(--cream);}
+.insta-hint{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.68rem;letter-spacing:.15em;color:var(--gray);font-weight:300;}
+.ggrid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:250px 250px;gap:3px;margin-top:48px;}
+.gi{overflow:hidden;position:relative;display:block;text-decoration:none;}
+.gi::after{content:'Instagram ansehen ↗';position:absolute;inset:0;background:rgba(184,150,46,.85);display:flex;align-items:center;justify-content:center;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--white);opacity:0;transition:opacity .35s;}
+.gi:hover::after{opacity:1;}
+.gi-img{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .55s;}
+.gi:hover .gi-img{transform:scale(1.05);}
+.ga{grid-column:1/6;grid-row:1/2;}.gb{grid-column:6/9;grid-row:1/2;}.gc{grid-column:9/13;grid-row:1/3;}.gd{grid-column:1/5;grid-row:2/3;}.ge{grid-column:5/9;grid-row:2/3;}
+
+/* ─── ÜBER UNS ─── */
+#ueber{background:var(--white);}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;margin-top:60px;}
+.uimg{position:relative;height:520px;background-size:cover;background-position:center;}
+.uimg::before{content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;border:1px solid rgba(184,150,46,.3);z-index:-1;}
+.ubadge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--white);padding:20px 24px;text-align:center;}
+.ubadge strong{font-family:'Cormorant Garamond',serif;font-size:1.7rem;display:block;}
+.ubadge small{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;}
+.uquote{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:var(--black);line-height:1.4;margin-bottom:28px;font-weight:400;}
+.uquote span{color:var(--gold);}
+.up{font-size:.74rem;color:var(--gray);line-height:2;font-weight:300;margin-bottom:20px;}
+.upills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+.pill{background:var(--cream);border:1px solid var(--border);padding:8px 18px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;}
+.uvals{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-top:32px;}
+.uv{padding:18px 20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.uv:nth-child(2n){border-right:none;}.uv:nth-child(3),.uv:nth-child(4){border-bottom:none;}
+.uv-lbl{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.uv-val{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;}
+
+/* ─── KONTAKT ─── */
+#kontakt{background:var(--cream);}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);margin-top:56px;}
+.ki{padding:40px 32px;border-right:1px solid var(--border);}
+.ki:last-child{border-right:none;}
+.ki-lbl{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.ki-val{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.6;}
+.ki-val a{color:var(--black);text-decoration:none;transition:color .3s;}
+.ki-val a:hover{color:var(--gold);}
+.ki-sub{font-size:.66rem;color:var(--gray);margin-top:6px;font-weight:300;}
+.kbottom{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:52px;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);color:var(--white);padding:36px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;letter-spacing:.1em;}
+.flogo span{color:var(--gold);}
+.fcopy{font-size:.6rem;color:rgba(255,255,255,.4);letter-spacing:.1em;}
+.flinks{display:flex;gap:22px;}
+.flinks a{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s;cursor:pointer;}
+.flinks a:hover{color:var(--gold);}
+
+/* ─── MODALS ─── */
+.ovl{position:fixed;inset:0;background:rgba(28,28,28,.72);z-index:900;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:16px;}
+.ovl.active{opacity:1;pointer-events:all;}
+.mbox{background:var(--white);max-width:700px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(24px);transition:transform .35s;}
+.ovl.active .mbox{transform:translateY(0);}
+.mhead{position:sticky;top:0;background:var(--white);z-index:2;padding:26px 34px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mhead h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;}
+.mcls{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--gray);line-height:1;padding:4px;}
+.mbody{padding:26px 34px 36px;}
+.mbody p,.mbody li{font-size:.72rem;color:var(--gray);line-height:1.95;font-weight:300;}
+.mbody h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--black);margin:24px 0 7px;}
+.mbody ul{padding-left:20px;margin:8px 0;}
+.mbody a{color:var(--gold);}
+
+/* ─── BOOKING ─── */
+#m-bk .mbox{max-width:780px;}
+.bbar{display:flex;border-bottom:1px solid var(--border);margin-bottom:26px;}
+.bst{flex:1;text-align:center;padding:12px 4px;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);border-bottom:2px solid transparent;transition:all .3s;}
+.bst.active{color:var(--gold);border-bottom-color:var(--gold);}
+.bst.done{color:var(--black);}
+.bk-slbl{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.cmlbl{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;}
+.cbtn{background:none;border:1px solid var(--border);width:32px;height:32px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;color:var(--black);transition:all .25s;}
+.cbtn:hover{background:var(--gold);color:var(--white);border-color:var(--gold);}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cdow{text-align:center;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);padding:7px 0;}
+.cday{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.75rem;border:1px solid transparent;transition:all .2s;}
+.cday.past,.cday.empty{color:var(--border);}
+.cday.unavail{background:var(--cream);color:var(--border);}
+.cday.wday{background:var(--green-l);color:var(--green);border-color:rgba(45,125,70,.25);cursor:pointer;font-weight:600;}
+.cday.wday:hover{background:var(--green);color:var(--white);}
+.cday.wend{background:var(--orange-l);color:var(--orange);border-color:rgba(196,106,0,.25);cursor:pointer;font-weight:600;}
+.cday.wend:hover{background:var(--orange);color:var(--white);}
+.cday.full{background:var(--red-l);color:var(--red);border-color:rgba(192,57,43,.2);}
+.cday.sel{background:var(--gold)!important;color:var(--white)!important;border-color:var(--gold)!important;}
+.clegend{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;}
+.cl-i{display:flex;align-items:center;gap:7px;font-size:.59rem;color:var(--gray);}
+.cl-d{width:10px;height:10px;border-radius:50%;}
+.tnote{font-size:.68rem;color:var(--gray);margin-bottom:14px;padding:10px 14px;background:var(--cream);border:1px solid var(--border);}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px;}
+.ts{padding:11px 4px;text-align:center;border:1px solid var(--border);font-size:.72rem;cursor:pointer;transition:all .25s;font-family:'Josefin Sans';}
+.ts.ta:hover,.ts.tsel{background:var(--black);color:var(--white);border-color:var(--black);}
+.ts.tb{background:var(--cream);color:var(--border);border-color:var(--border);cursor:not-allowed;text-decoration:line-through;}
+.bfg{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.bf{display:flex;flex-direction:column;gap:5px;}
+.bf.full{grid-column:1/-1;}
+.bf label{font-size:.57rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gray);}
+.bf input,.bf textarea{border:1px solid var(--border);padding:11px 13px;font-family:'Josefin Sans';font-size:.75rem;color:var(--black);outline:none;transition:border-color .3s;background:var(--white);}
+.bf input:focus,.bf textarea:focus{border-color:var(--gold);}
+.bf textarea{height:75px;resize:none;}
+.bsum{background:var(--cream);border:1px solid var(--border);padding:16px 20px;margin-bottom:18px;}
+.brow{display:flex;justify-content:space-between;padding:5px 0;font-size:.7rem;}
+.brow:not(:last-child){border-bottom:1px solid var(--border);}
+.bk{color:var(--gray);}.bv{font-weight:600;}
+.bnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+.dsgvo{margin-top:12px;padding:12px 14px;background:var(--cream);border:1px solid var(--border);}
+.dsgvo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.66rem;color:var(--gray);font-weight:300;line-height:1.6;}
+.dsgvo input[type=checkbox]{margin-top:2px;accent-color:var(--gold);flex-shrink:0;}
+.ok-box{text-align:center;padding:48px 20px;}
+.ok-tick{font-size:3.5rem;color:var(--green);margin-bottom:14px;}
+.ok-box h4{font-family:'Cormorant Garamond',serif;font-size:1.55rem;margin-bottom:12px;}
+.ok-box p{font-size:.72rem;color:var(--gray);line-height:1.9;}
+.spin{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:var(--white);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════ */
+#admin-ovl{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;display:none;align-items:stretch;}
+#admin-ovl.open{display:flex;}
+#admin-panel{display:flex;flex-direction:column;width:100%;max-width:900px;margin:auto;background:#fff;height:90vh;box-shadow:0 20px 80px rgba(0,0,0,.3);}
+#admin-top{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:var(--black);color:var(--white);flex-shrink:0;}
+#admin-top h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;display:flex;align-items:center;gap:10px;}
+.admin-badge{background:var(--gold);color:var(--black);font-size:.55rem;letter-spacing:.2em;padding:3px 8px;text-transform:uppercase;font-family:'Josefin Sans';}
+#admin-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.4rem;cursor:pointer;transition:color .2s;}
+#admin-close:hover{color:var(--white);}
+#admin-tabs{display:flex;background:#f2f2f2;border-bottom:1px solid var(--border);flex-shrink:0;}
+.atab{flex:1;padding:13px 8px;background:none;border:none;border-bottom:3px solid transparent;font-family:'Josefin Sans';font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(--gray);transition:all .2s;}
+.atab.on{color:var(--gold);border-bottom-color:var(--gold);background:var(--white);}
+.atab:hover:not(.on){color:var(--black);}
+#admin-body{flex:1;overflow-y:auto;padding:28px;}
+.a-section{margin-bottom:32px;}
+.a-section-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.a-section-title span{font-size:.7rem;font-family:'Josefin Sans';color:var(--gray);font-weight:300;}
+.a-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.a-field{display:flex;flex-direction:column;gap:5px;}
+.a-field.full{grid-column:1/-1;}
+.a-field label{font-size:.57rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);}
+.a-field input,.a-field textarea,.a-field select{border:1px solid var(--border);padding:10px 13px;font-family:'Josefin Sans';font-size:.76rem;color:var(--black);outline:none;transition:border-color .3s;background:#fff;}
+.a-field input:focus,.a-field textarea:focus{border-color:var(--gold);}
+.a-field textarea{resize:vertical;min-height:70px;}
+.svc-block{background:var(--cream);border:1px solid var(--border);padding:20px;margin-bottom:12px;}
+.svc-block-title{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600;}
+.a-save-bar{display:flex;align-items:center;gap:14px;padding:16px 28px;background:#f8f8f8;border-top:1px solid var(--border);flex-shrink:0;}
+.a-save-btn{background:var(--gold);color:var(--black);border:none;padding:12px 32px;font-family:'Josefin Sans';font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s;}
+.a-save-btn:hover{background:var(--gold-l);}
+.a-msg{font-size:.68rem;color:var(--green);display:none;}
+.blocked-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:200px;overflow-y:auto;}
+.blocked-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--red-l);border:1px solid rgba(192,57,43,.2);font-size:.68rem;}
+.blocked-item-del{background:none;border:none;color:var(--red);cursor:pointer;font-size:.9rem;font-weight:600;padding:0 4px;}
+.termin-add-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;}
+.termin-times-wrap{margin-top:14px;}
+.termin-times-wrap p{font-size:.65rem;color:var(--gray);margin-bottom:8px;letter-spacing:.1em;}
+.time-check-grid{display:flex;gap:8px;flex-wrap:wrap;}
+.time-check{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.68rem;background:var(--cream);border:1px solid var(--border);padding:6px 10px;}
+.time-check input{accent-color:var(--gold);}
+.img-preview{width:100%;height:80px;background-size:cover;background-position:center;border:1px solid var(--border);margin-top:6px;background-color:var(--cream);}
+
+/* ─── ADMIN PASSWORD MODAL ─── */
+#pw-ovl{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:8900;display:none;align-items:center;justify-content:center;}
+#pw-ovl.open{display:flex;}
+#pw-box{background:var(--white);padding:40px;width:340px;text-align:center;}
+#pw-box h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:6px;}
+#pw-box p{font-size:.68rem;color:var(--gray);margin-bottom:24px;}
+#pw-input{width:100%;border:1px solid var(--border);padding:12px;font-family:'Josefin Sans';font-size:.8rem;outline:none;text-align:center;letter-spacing:.2em;transition:border-color .3s;}
+#pw-input:focus{border-color:var(--gold);}
+#pw-err{color:var(--red);font-size:.65rem;margin-top:8px;display:none;}
+#pw-btns{display:flex;gap:10px;margin-top:16px;}
+#pw-btns button{flex:1;padding:12px;font-family:'Josefin Sans';font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:none;}
+#pw-ok{background:var(--black);color:var(--white);transition:background .3s;}
+#pw-ok:hover{background:var(--gold);}
+#pw-cancel{background:var(--cream);color:var(--black);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  #hero{grid-template-columns:1fr;}
+  .hr{height:250px;}
+  .hr::before{background:linear-gradient(to bottom,var(--cream) 0%,transparent 40%);}
+  .hl{padding:56px 24px;}
+  section{padding:64px 24px;}
+  .lgrid{grid-template-columns:1fr;}
+  .ggrid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .ga,.gb,.gc,.gd,.ge{grid-column:auto;grid-row:auto;height:170px;}
+  .ugrid{grid-template-columns:1fr;gap:40px;}
+  .uimg{height:280px;}
+  .ubadge{right:0;}
+  .kgrid{grid-template-columns:1fr;}
+  .ki{border-right:none;border-bottom:1px solid var(--border);}
+  .ki:last-child{border-bottom:none;}
+  .kbottom{grid-template-columns:1fr;gap:40px;}
+  footer{padding:28px 24px;flex-direction:column;align-items:flex-start;}
+  .tgrid{grid-template-columns:repeat(3,1fr);}
+  .bfg{grid-template-columns:1fr;}
+  .bf.full{grid-column:auto;}
+  .mbody,.mhead{padding:20px;}
+  #admin-panel{max-width:100%;height:100vh;}
+  .a-grid{grid-template-columns:1fr;}
+  .a-field.full{grid-column:auto;}
+  .bbar{display:none;}
+}
+@media(max-width:500px){
+  .tgrid{grid-template-columns:repeat(2,1fr);}
+  .hbtns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <span class="logo" id="logoClick">MBK<span> Cardetailing</span></span>
+  <button class="ham" id="ham" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="movl" id="movl"></div>
+<div class="smenu" id="smenu">
+  <a href="#leistungen" onclick="cMenu()">Leistungen</a>
+  <a href="#galerie"    onclick="cMenu()">Galerie</a>
+  <a href="#ueber"      onclick="cMenu()">Über uns</a>
+  <a href="#kontakt"    onclick="cMenu()">Kontakt</a>
+  <a id="menu-insta-link" href="https://www.instagram.com/mbk.cardetailing" target="_blank" rel="noopener">Instagram ↗</a>
+  <a id="menu-tiktok-link" href="https://www.tiktok.com/@mbk_cardetailing" target="_blank" rel="noopener">TikTok ↗</a>
+  <a href="#leistungen" onclick="cMenu()" class="mcta">Termin buchen</a>
+  <div class="mfooter" id="menu-footer-txt">
+    MBK Cardetailing · Weinheim<br/>
+    mbkcardetailing@gmail.com<br/>
+    Mo–Fr ab 16:30 · Sa–So ab 13:00
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hl">
+    <div class="hbadge">Weinheim · Premium Autopflege</div>
+    <h1 class="htitle">Dein Auto.<br/><strong>Unser Handwerk.</strong></h1>
+    <p class="hsub">Drei Jungs, echte Leidenschaft, professionelle Ergebnisse. Wir kümmern uns um dein Auto wie um unser eigenes.</p>
+    <div class="hbtns">
+      <a href="#leistungen" class="bp" onclick="event.preventDefault();document.getElementById('leistungen').scrollIntoView({behavior:'smooth'})">Termin buchen</a>
+      <a href="#galerie"    class="bs">Unsere Ergebnisse</a>
+    </div>
+  </div>
+  <div class="hr" id="hero-img"></div>
+</section>
+
+<!-- ══ LEISTUNGEN ══ -->
+<section id="leistungen">
+  <div class="sl">Was wir bieten</div>
+  <h2 class="sh">Unsere <em>Leistungen</em></h2>
+  <p class="sp">Klicke auf eine Leistung um direkt einen Termin anzufragen. Wochentags ab 16:30 – Wochenende ab 13:00 Uhr.</p>
+  <div class="lgrid" id="leistungen-grid"></div>
+</section>
+
+<!-- ══ GALERIE ══ -->
+<section id="galerie">
+  <div class="sl">Unsere Ergebnisse</div>
+  <h2 class="sh">Bilder <em>sprechen</em> für sich</h2>
+  <p class="sp">Klicke auf ein Bild und komm zu unserem Instagram für mehr Einblicke.</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;align-items:center">
+    <div class="insta-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span id="insta-handle-display">@mbk_cardetailing</span>
+    </div>
+    <div class="insta-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+      <span id="tiktok-handle-display">@mbk_cardetailing</span>
+    </div>
+  </div>
+  <div class="ggrid" id="galerie-grid"></div>
+</section>
+
+<!-- ══ ÜBER UNS ══ -->
+<section id="ueber">
+  <div class="sl">Wer wir sind</div>
+  <h2 class="sh">Drei Jungs, <em>eine Leidenschaft</em></h2>
+  <div class="ugrid">
+    <div style="position:relative">
+      <div class="uimg" id="ueber-img">
+        <div class="ubadge"><strong>MBK</strong><small>Cardetailing</small></div>
+      </div>
+    </div>
+    <div>
+      <blockquote class="uquote">„Wir sind nicht das <span>große Studio</span> um die Ecke – und das wollen wir auch gar nicht sein."</blockquote>
+      <p class="up" id="ueber-p1">Wir sind drei junge Typen aus Weinheim, die einfach angefangen haben. Neben Schule und Arbeit, ohne riesiges Budget, aber mit echter Leidenschaft fürs Auto. MBK Cardetailing ist unser Nebenprojekt – und gleichzeitig das Ding, das wir am liebsten machen.</p>
+      <p class="up" id="ueber-p2">Jeder Auftrag ist für uns persönlich. Wir wissen, was es bedeutet, auf sein Geld zu schauen – deshalb gibt es bei uns keine übertriebenen Preise, dafür aber Arbeit, die man sieht. Kein Fließband, kein Automat. Nur wir drei, unsere Hände und der Anspruch, dass jedes Auto besser aussieht als vorher.</p>
+      <div class="upills">
+        <div class="pill">Weinheim seit 2026</div>
+        <div class="pill">Handarbeit</div>
+        <div class="pill">Keine Kompromisse</div>
+      </div>
+      <div class="uvals">
+        <div class="uv"><div class="uv-lbl">Unser Antrieb</div><div class="uv-val">Leidenschaft fürs Auto</div></div>
+        <div class="uv"><div class="uv-lbl">Unser Versprechen</div><div class="uv-val">Ehrliche Arbeit</div></div>
+        <div class="uv"><div class="uv-lbl">Unsere Methode</div><div class="uv-val">Alles per Hand</div></div>
+        <div class="uv"><div class="uv-lbl">Unser Ziel</div><div class="uv-val">Dein Auto, unser Stolz</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KONTAKT ══ -->
+<section id="kontakt">
+  <div class="sl">Kontakt</div>
+  <h2 class="sh">So erreichst du <em>uns</em></h2>
+  <p class="sp">Fragen oder direkte Buchung – schreib uns einfach. Wir antworten schnell.</p>
+  <div class="kgrid">
+    <div class="ki">
+      <div class="ki-lbl">E-Mail</div>
+      <div class="ki-val"><a id="k-email-link" href="mailto:mbkcardetailing@gmail.com" id="k-email-display">mbkcardetailing@gmail.com</a></div>
+      <div class="ki-sub">Wir antworten innerhalb von 24h</div>
+    </div>
+    <div class="ki">
+      <div class="ki-lbl">WhatsApp & Telefon</div>
+      <div class="ki-val"><a id="k-tel-link" href="#">+49 XXX XXXXXXXX</a></div>
+      <div class="ki-sub" id="k-hours-display">Mo–Fr ab 16:30 · Sa–So ab 13:00</div>
+    </div>
+    <div class="ki">
+      <div class="ki-lbl">Standort</div>
+      <div class="ki-val">Weinheim<br/>Baden-Württemberg</div>
+      <div class="ki-sub">Nur nach Terminvereinbarung</div>
+    </div>
+  </div>
+  <div class="kbottom">
+    <div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:18px">Social Media</p>
+      <p style="font-size:.73rem;color:var(--gray);line-height:1.9;font-weight:300;margin-bottom:20px">Folgt uns auf Instagram und TikTok! Vorher-Nachher-Ergebnisse, Einblicke und mehr.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px">
+        <a id="k-insta-link" href="https://www.instagram.com/mbk_cardetailing?igsh=MXA4bGk2Y2JqcnN5Yg==" target="_blank" class="bs" style="display:flex;align-items:center;gap:10px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram: @mbk_cardetailing ↗
+        </a>
+        <a id="k-tiktok-link" href="https://www.tiktok.com/@mbk_cardetailing?_r=1&_t=ZG-96Blwh8q0J7" target="_blank" class="bs" style="display:flex;align-items:center;gap:10px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+          TikTok: @mbk_cardetailing ↗
+        </a>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:18px">QR-Codes scannen</p>
+      <p style="font-size:.73rem;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:20px">Einfach mit dem Handy scannen und folgen.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="https://www.instagram.com/mbk_cardetailing?igsh=MXA4bGk2Y2JqcnN5Yg==" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;text-align:center">
+          <div style="background:#fff;padding:10px;border:1px solid var(--border);transition:transform .3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+            <img id="qr-insta" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.instagram.com%2Fmbk_cardetailing&color=B8962E&margin=0" width="140" height="140" alt="Instagram QR Code" style="display:block"/>
+          </div>
+          <div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:8px;font-weight:600">Instagram</div>
+        </a>
+        <a href="https://www.tiktok.com/@mbk_cardetailing?_r=1&_t=ZG-96Blwh8q0J7" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;text-align:center">
+          <div style="background:#fff;padding:10px;border:1px solid var(--border);transition:transform .3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+            <img id="qr-tiktok" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.tiktok.com%2F%40mbk_cardetailing&color=B8962E&margin=0" width="140" height="140" alt="TikTok QR Code" style="display:block"/>
+          </div>
+          <div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:8px;font-weight:600">TikTok</div>
+        </a>
+      </div>
+      <p style="font-size:.66rem;color:var(--gray);line-height:1.9;font-weight:300;padding:14px;background:var(--cream);border:1px solid var(--border);margin-top:24px">
+        📅 <strong style="color:var(--black)">Termine:</strong><br/>
+        Mo – Fr ab 16:30 Uhr · Sa – So ab 13:00 Uhr
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="flogo">MBK<span> Cardetailing</span></div>
+  <div class="fcopy">© 2026 MBK Cardetailing · Weinheim</div>
+  <div class="flinks">
+    <a href="https://www.instagram.com/mbk_cardetailing?igsh=MXA4bGk2Y2JqcnN5Yg==" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@mbk_cardetailing?_r=1&_t=ZG-96Blwh8q0J7" target="_blank" rel="noopener">TikTok</a>
+    <a onclick="openM('m-imp')">Impressum</a>
+    <a onclick="openM('m-dsgvo')">Datenschutz</a>
+    <a onclick="openM('m-agb')">AGB</a>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     ADMIN: PASSWORD MODAL
+══════════════════════════════ -->
+<div id="pw-ovl">
+  <div id="pw-box">
+    <h3>🔐 Admin-Bereich</h3>
+    <p>Passwort eingeben um fortzufahren</p>
+    <input id="pw-input" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPw()"/>
+    <div id="pw-err">Falsches Passwort. Versuche es erneut.</div>
+    <div id="pw-btns">
+      <button id="pw-cancel" onclick="closePw()">Abbrechen</button>
+      <button id="pw-ok" onclick="checkPw()">Einloggen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ADMIN PANEL
+══════════════════════════════ -->
+<div id="admin-ovl">
+  <div id="admin-panel">
+    <div id="admin-top">
+      <h2>⚙ Admin Panel <span class="admin-badge">MBK 2026</span></h2>
+      <button id="admin-close" onclick="closeAdmin()">✕ Schließen</button>
+    </div>
+    <div id="admin-tabs">
+      <button class="atab on" onclick="showTab('preise')">💶 Preise</button>
+      <button class="atab" onclick="showTab('kontakt-a')">📞 Kontakt</button>
+      <button class="atab" onclick="showTab('bilder')">🖼 Bilder</button>
+      <button class="atab" onclick="showTab('termine')">📅 Termine sperren</button>
+      <button class="atab" onclick="showTab('ueber-a')">👥 Über uns</button>
+    </div>
+    <div id="admin-body">
+
+      <!-- TAB: PREISE -->
+      <div id="tab-preise">
+        <div class="a-section">
+          <div class="a-section-title">Leistungen & Preise <span>Ändere Preise oder Beschreibungen</span></div>
+          <div id="admin-svc-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: KONTAKT -->
+      <div id="tab-kontakt-a" style="display:none">
+        <div class="a-section">
+          <div class="a-section-title">Kontaktdaten</div>
+          <div class="a-grid">
+            <div class="a-field"><label>E-Mail-Adresse</label><input id="a-email" type="email"/></div>
+            <div class="a-field"><label>Telefon / WhatsApp</label><input id="a-tel" type="tel"/></div>
+            <div class="a-field"><label>Instagram Handle (mit @)</label><input id="a-insta" type="text"/></div>
+            <div class="a-field"><label>Instagram URL</label><input id="a-insta-url" type="url"/></div>
+            <div class="a-field"><label>TikTok Handle (mit @)</label><input id="a-tiktok" type="text"/></div>
+            <div class="a-field"><label>TikTok URL</label><input id="a-tiktok-url" type="url"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: BILDER -->
+      <div id="tab-bilder" style="display:none">
+        <div class="a-section">
+          <div class="a-section-title">Bilder <span>URLs eingeben oder Bild bei imgbb.com hochladen → Link kopieren</span></div>
+          <div class="a-field full" style="margin-bottom:16px">
+            <label>Hero-Bild (großes Hauptbild)</label>
+            <input id="a-img-hero" type="url" placeholder="https://…"/>
+            <div class="img-preview" id="prev-hero"></div>
+          </div>
+          <div class="a-field full" style="margin-bottom:16px">
+            <label>Über-uns-Bild</label>
+            <input id="a-img-ueber" type="url" placeholder="https://…"/>
+            <div class="img-preview" id="prev-ueber"></div>
+          </div>
+          <div class="a-section-title" style="margin-top:20px">Galerie-Bilder <span>(5 Bilder)</span></div>
+          <div id="admin-gallery-imgs"></div>
+        </div>
+      </div>
+
+      <!-- TAB: TERMINE SPERREN -->
+      <div id="tab-termine" style="display:none">
+        <div class="a-section">
+          <div class="a-section-title">Termine blockieren <span>Markiere belegte Slots als ausgebucht</span></div>
+          <div class="termin-add-row">
+            <div class="a-field"><label>Datum auswählen</label><input id="block-date" type="date"/></div>
+            <button class="bp" style="height:42px;align-self:flex-end;white-space:nowrap" onclick="loadBlockTimes()">Zeiten laden</button>
+          </div>
+          <div class="termin-times-wrap" id="block-times-wrap" style="display:none">
+            <p>Wähle die Slots die <strong>belegt</strong> sind:</p>
+            <div class="time-check-grid" id="block-time-checks"></div>
+            <button class="bp" style="margin-top:14px" onclick="saveBlockedDate()">Datum speichern</button>
+          </div>
+          <div style="margin-top:24px">
+            <div class="a-section-title">Gesperrte Termine <span>Klicke auf × zum Entfernen</span></div>
+            <div class="blocked-list" id="blocked-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ÜBER UNS -->
+      <div id="tab-ueber-a" style="display:none">
+        <div class="a-section">
+          <div class="a-section-title">Über uns – Texte</div>
+          <div class="a-grid">
+            <div class="a-field full"><label>Absatz 1</label><textarea id="a-up1" rows="4"></textarea></div>
+            <div class="a-field full"><label>Absatz 2</label><textarea id="a-up2" rows="4"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="a-save-bar">
+      <button class="a-save-btn" onclick="saveAll()">💾 Änderungen speichern</button>
+      <span class="a-msg" id="a-msg">✓ Gespeichert!</span>
+      <span style="font-size:.62rem;color:var(--gray);margin-left:auto">Änderungen bleiben auf diesem Browser gespeichert</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BOOKING MODAL ══════════ -->
+<div class="ovl" id="m-bk">
+  <div class="mbox" style="max-width:780px">
+    <div class="mhead">
+      <div><div class="bk-slbl" id="bk-slbl"></div><h3>Termin anfragen</h3></div>
+      <button class="mcls" onclick="closeM('m-bk')">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="bbar">
+        <div class="bst active" id="bs1">① Datum</div>
+        <div class="bst" id="bs2">② Uhrzeit</div>
+        <div class="bst" id="bs3">③ Deine Daten</div>
+        <div class="bst" id="bs4">④ Fertig</div>
+      </div>
+      <div id="s1">
+        <div class="chead"><button class="cbtn" onclick="cPrev()">‹</button><div class="cmlbl" id="cmlbl"></div><button class="cbtn" onclick="cNext()">›</button></div>
+        <div class="cgrid" id="cgrid"></div>
+        <div class="clegend">
+          <div class="cl-i"><div class="cl-d" style="background:var(--green-l);border:1px solid var(--green)"></div>Mo–Fr (ab 16:30)</div>
+          <div class="cl-i"><div class="cl-d" style="background:var(--orange-l);border:1px solid var(--orange)"></div>Sa–So (ab 13:00)</div>
+          <div class="cl-i"><div class="cl-d" style="background:var(--red-l);border:1px solid var(--red)"></div>Ausgebucht</div>
+        </div>
+      </div>
+      <div id="s2" style="display:none">
+        <p class="tnote" id="tnote"></p>
+        <div class="tgrid" id="tgrid"></div>
+        <div class="bnav">
+          <button class="bs" onclick="goS(1)">← Zurück</button>
+          <button class="bp" id="btnS2" onclick="goS(3)" style="opacity:.35;pointer-events:none">Weiter →</button>
+        </div>
+      </div>
+      <div id="s3" style="display:none">
+        <div class="bsum" id="bsum"></div>
+        <div class="bfg">
+          <div class="bf"><label>Vorname *</label><input id="b-vn" type="text" placeholder="Max"/></div>
+          <div class="bf"><label>Nachname *</label><input id="b-nn" type="text" placeholder="Mustermann"/></div>
+          <div class="bf"><label>E-Mail *</label><input id="b-em" type="email" placeholder="max@email.de"/></div>
+          <div class="bf"><label>Telefon *</label><input id="b-tel" type="tel" placeholder="+49 170 …"/></div>
+          <div class="bf full"><label>Fahrzeug</label><input id="b-car" type="text" placeholder="z.B. VW Golf 7"/></div>
+          <div class="bf full"><label>Anmerkungen</label><textarea id="b-note" placeholder="Besonderheiten …"></textarea></div>
+        </div>
+        <div class="dsgvo"><label><input type="checkbox" id="b-dsgvo"/>Ich habe die <a style="cursor:pointer" onclick="openM('m-dsgvo');event.stopPropagation()">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung zu. *</label></div>
+        <div class="bnav">
+          <button class="bs" onclick="goS(2)">← Zurück</button>
+          <button class="bp" id="btnSub" onclick="submitBK()"><span id="btnTxt">Anfrage senden ✓</span><div class="spin" id="btnSpin"></div></button>
+        </div>
+      </div>
+      <div id="s4" style="display:none">
+        <div class="ok-box">
+          <div class="ok-tick">✓</div>
+          <h4>Anfrage gesendet!</h4>
+          <p>Wir melden uns innerhalb von 24 Stunden zur Bestätigung per E-Mail oder WhatsApp.</p>
+          <p style="margin-top:14px;color:var(--gold)">📧 mbkcardetailing@gmail.com</p>
+          <button class="bp" style="margin-top:28px" onclick="closeM('m-bk')">Schließen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPRESSUM -->
+<div class="ovl" id="m-imp"><div class="mbox"><div class="mhead"><h3>Impressum</h3><button class="mcls" onclick="closeM('m-imp')">✕</button></div><div class="mbody"><p>Angaben gemäß § 5 TMG</p><h4>Dienstanbieter</h4><p>MBK Cardetailing<br/>[VOLLSTÄNDIGER NAME]<br/>[STRASSE HAUSNUMMER]<br/>[PLZ] Weinheim, Deutschland</p><h4>Kontakt</h4><p>E-Mail: mbkcardetailing@gmail.com<br/>Telefon: +49 XXX XXXXXXXX</p><h4>Kleinunternehmerregelung</h4><p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet und ausgewiesen.</p><h4>Verantwortlich für den Inhalt (§ 55 Abs. 2 RStV)</h4><p>[VOLLSTÄNDIGER NAME], [ADRESSE WIE OBEN]</p><h4>Streitschlichtung</h4><p>Die EU-Kommission bietet eine OS-Plattform: <a href="https://ec.europa.eu/consumers/odr/" target="_blank">ec.europa.eu/consumers/odr</a>. Wir nehmen nicht an Schlichtungsverfahren teil.</p></div></div></div>
+
+<!-- DATENSCHUTZ -->
+<div class="ovl" id="m-dsgvo"><div class="mbox"><div class="mhead"><h3>Datenschutzerklärung</h3><button class="mcls" onclick="closeM('m-dsgvo')">✕</button></div><div class="mbody"><h4>1. Verantwortlicher</h4><p>MBK Cardetailing · [NAME] · [ADRESSE] · Weinheim · mbkcardetailing@gmail.com</p><h4>2. Erhobene Daten bei Buchung</h4><ul><li>Vor- und Nachname</li><li>E-Mail-Adresse</li><li>Telefonnummer</li><li>Fahrzeugdaten (freiwillig)</li><li>Leistung &amp; Terminwunsch</li></ul><p>Diese Daten werden ausschließlich zur Bearbeitung deiner Anfrage verwendet.</p><h4>3. Rechtsgrundlage</h4><p>Art. 6 Abs. 1 lit. b &amp; a DSGVO (Vertragserfüllung &amp; Einwilligung).</p><h4>4. Datenweitergabe</h4><p>Keine Weitergabe an Dritte. Für die Buchungsübermittlung nutzen wir <a href="https://formspree.io/legal/privacy-policy" target="_blank">Formspree</a>.</p><h4>5. Deine Rechte</h4><p>Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Widerspruch (Art. 21). Kontakt: mbkcardetailing@gmail.com</p><h4>6. Google Fonts</h4><p>Diese Seite nutzt Google Fonts. Dabei wird die IP-Adresse übermittelt. Mehr: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p><h4>7. Cookies</h4><p>Diese Website nutzt keine Tracking-Cookies. Es werden lediglich technische Einstellungen lokal gespeichert (localStorage).</p></div></div></div>
+
+<!-- AGB -->
+<div class="ovl" id="m-agb"><div class="mbox"><div class="mhead"><h3>Allgemeine Geschäftsbedingungen</h3><button class="mcls" onclick="closeM('m-agb')">✕</button></div><div class="mbody"><h4>§ 1 Geltungsbereich</h4><p>Diese AGB gelten für alle Dienstleistungen von MBK Cardetailing, [NAME], Weinheim.</p><h4>§ 2 Vertragsabschluss</h4><p>Eine Buchungsanfrage ist noch kein verbindlicher Vertrag. Dieser kommt erst mit unserer ausdrücklichen Bestätigung zustande.</p><h4>§ 3 Preise & Zahlung</h4><p>Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen. Zahlung nach Leistungserbringung vor Ort.</p><h4>§ 4 Stornierung</h4><p>Kostenfreie Stornierung bis 48 Stunden vorher. Bei späterem Nichterscheinen: Aufwandspauschale 20 €.</p><h4>§ 5 Haftung</h4><p>Vorschäden werden vor Beginn dokumentiert. Haftung für bestehende Schäden ist ausgeschlossen.</p><h4>§ 6 Gewährleistung</h4><p>Bei berechtigten Beanstandungen bieten wir innerhalb von 5 Werktagen kostenlose Nachbesserung.</p><h4>§ 7 Anwendbares Recht</h4><p>Deutsches Recht. Gerichtsstand: Weinheim.</p></div></div></div>
+
+<!-- ═══════════════════════════════════════════ SCRIPT ═══════════════════════════════════════════ -->
+<script>
+// ════════════════════════════════════════════
+// SITE DATA & DEFAULTS
+// ════════════════════════════════════════════
+const ADMIN_PASSWORD = 'MBK2026'; // ← Hier Passwort ändern
+
+const DEFAULTS = {
+  leistungen: [
+    {num:'01',name:'Innenreinigung',preis:'70',pLabel:'70 €',einheit:'Fahrzeug',desc:'Komplette Tiefenreinigung: Polster, Armaturenbrett, Türverkleidungen, Fußmatten, Kofferraum. Geruchsneutralisierung inklusive.'},
+    {num:'02',name:'Innen + Außen',preis:'120',pLabel:'120 €',einheit:'Fahrzeug',desc:'Das Rundum-Paket: Innenreinigung + Außenwäsche, Felgenreinigung, Reifenpflege und Scheibenversiegelung in einem.'},
+    {num:'03',name:'Außenreinigung',preis:'50',pLabel:'50 €',einheit:'Fahrzeug',desc:'Professionelle Handwäsche von außen – Karosserie, Felgen, Reifen und Scheiben. Ohne Hochdruckautomat, alles per Hand.'},
+    {num:'04',name:'Polieren 1-fach',preis:'120',pLabel:'120 €',einheit:'Fahrzeug',desc:'Einstufige Maschinenpolish: beseitigt leichte Swirl Marks, Wasserflecken und Oxidation. Klares, gleichmäßiges Finish.'},
+    {num:'05',name:'Polieren 2-fach',preis:'220',pLabel:'220 €',einheit:'Fahrzeug',desc:'Zweistufige Politur (Cut & Finish): tiefe Kratzer, starke Swirls, Lackmattheit. Maximales Ergebnis durch Profi-Technik.'},
+    {num:'06',name:'Kratzerbeseitigung',preis:'',pLabel:'Preis auf Anfrage',einheit:'nach Befund',desc:'Gezielte Behandlung einzelner Kratzer – Preis individuell nach Befund. Wir schauen uns deinen Lack zuerst an.'},
+  ],
+  kontakt: {
+    email: 'mbkcardetailing@gmail.com',
+    tel: '+49 XXX XXXXXXXX',
+    instaHandle: '@mbk_cardetailing',
+    instaUrl: 'https://www.instagram.com/mbk_cardetailing?igsh=MXA4bGk2Y2JqcnN5Yg==',
+    tiktokHandle: '@mbk_cardetailing',
+    tiktokUrl: 'https://www.tiktok.com/@mbk_cardetailing?_r=1&_t=ZG-96Blwh8q0J7',
+  },
+  bilder: {
+    hero: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1400&q=85',
+    ueber: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
+    galerie: [
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80',
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80',
+      'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700&q=80',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=900&q=80',
+    ]
+  },
+  ueber: {
+    p1: 'Wir sind drei junge Typen aus Weinheim, die einfach angefangen haben. Neben Schule und Arbeit, ohne riesiges Budget, aber mit echter Leidenschaft fürs Auto. MBK Cardetailing ist unser Nebenprojekt – und gleichzeitig das Ding, das wir am liebsten machen.',
+    p2: 'Jeder Auftrag ist für uns persönlich. Wir wissen, was es bedeutet, auf sein Geld zu schauen – deshalb gibt es bei uns keine übertriebenen Preise, dafür aber Arbeit, die man sieht. Kein Fließband, kein Automat. Nur wir drei, unsere Hände und der Anspruch, dass jedes Auto besser aussieht als vorher.',
+  },
+  booked: {}
+};
+
+function loadData(){ try{ return JSON.parse(localStorage.getItem('mbk_data'))||JSON.parse(JSON.stringify(DEFAULTS)); }catch(e){ return JSON.parse(JSON.stringify(DEFAULTS)); } }
+function saveData(d){ localStorage.setItem('mbk_data',JSON.stringify(d)); }
+let D = loadData();
+
+// ════════════════════════════════════════════
+// RENDER PAGE FROM DATA
+// ════════════════════════════════════════════
+const GLABELS = ['ga','gb','gc','gd','ge'];
+
+function renderPage(){
+  // Hero
+  document.getElementById('hero-img').style.backgroundImage=`url('${D.bilder.hero}')`;
+
+  // Leistungen
+  const lg = document.getElementById('leistungen-grid');
+  lg.innerHTML = D.leistungen.map((s,i)=>`
+    <div class="lc" onclick="openBK('${s.name}','${s.pLabel||s.preis+' €'}')">
+      <div class="ln">${s.num}</div>
+      <div class="lname">${s.name}</div>
+      <p class="ldesc">${s.desc}</p>
+      <div class="lpreis">${s.pLabel||(s.preis?s.preis+' €':'Preis auf Anfrage')} <small>/ ${s.einheit}</small></div>
+      <div class="lcta">Termin buchen</div>
+    </div>`).join('');
+
+  // Galerie
+  const gg = document.getElementById('galerie-grid');
+  gg.innerHTML = D.bilder.galerie.map((url,i)=>`
+    <a class="gi ${GLABELS[i]}" href="${D.kontakt.instaUrl}" target="_blank" rel="noopener">
+      <div class="gi-img" style="background-image:url('${url}')"></div>
+    </a>`).join('');
+
+  // Über uns
+  document.getElementById('ueber-img').style.backgroundImage=`url('${D.bilder.ueber}')`;
+  document.getElementById('ueber-p1').textContent=D.ueber.p1;
+  document.getElementById('ueber-p2').textContent=D.ueber.p2;
+
+  // Kontakt
+  const emailEl = document.getElementById('k-email-link');
+  emailEl.textContent = D.kontakt.email;
+  emailEl.href = `mailto:${D.kontakt.email}`;
+  const telEl = document.getElementById('k-tel-link');
+  telEl.textContent = D.kontakt.tel;
+  telEl.href = `tel:${D.kontakt.tel.replace(/\s/g,'')}`;
+  const instaLink = document.getElementById('k-insta-link');
+  instaLink.textContent = D.kontakt.instaHandle + ' ↗';
+  instaLink.href = D.kontakt.instaUrl;
+  document.getElementById('insta-handle-display').textContent = D.kontakt.instaHandle;
+  if(document.getElementById('tiktok-handle-display')) document.getElementById('tiktok-handle-display').textContent = D.kontakt.tiktokHandle;
+  const kInsta=document.getElementById('k-insta-link'); if(kInsta) kInsta.href=D.kontakt.instaUrl;
+  const kTiktok=document.getElementById('k-tiktok-link'); if(kTiktok) kTiktok.href=D.kontakt.tiktokUrl;
+  const mInsta=document.getElementById('menu-insta-link'); if(mInsta) mInsta.href=D.kontakt.instaUrl;
+  const mTiktok=document.getElementById('menu-tiktok-link'); if(mTiktok) mTiktok.href=D.kontakt.tiktokUrl;
+  const qInsta=document.getElementById('qr-insta'); if(qInsta) qInsta.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(D.kontakt.instaUrl)+'&color=B8962E&margin=0';
+  const qTiktok=document.getElementById('qr-tiktok'); if(qTiktok) qTiktok.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(D.kontakt.tiktokUrl)+'&color=B8962E&margin=0';
+}
+renderPage();
+
+// ════════════════════════════════════════════
+// NAV / MENU
+// ════════════════════════════════════════════
+const ham=document.getElementById('ham'),smenu=document.getElementById('smenu'),movl=document.getElementById('movl');
+ham.addEventListener('click',()=>{ ham.classList.toggle('open'); smenu.classList.toggle('open'); movl.classList.toggle('active'); document.body.style.overflow=smenu.classList.contains('open')?'hidden':''; });
+movl.addEventListener('click',cMenu);
+function cMenu(){ ham.classList.remove('open'); smenu.classList.remove('open'); movl.classList.remove('active'); document.body.style.overflow=''; }
+
+// ════════════════════════════════════════════
+// MODALS
+// ════════════════════════════════════════════
+function openM(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
+function closeM(id){ document.getElementById(id).classList.remove('active'); if(!document.querySelector('.ovl.active')) document.body.style.overflow=''; }
+document.querySelectorAll('.ovl').forEach(o=>{ o.addEventListener('click',e=>{ if(e.target===o) closeM(o.id); }); });
+
+// ════════════════════════════════════════════
+// ADMIN PANEL
+// ════════════════════════════════════════════
+let logClicks=0, logTimer;
+document.getElementById('logoClick').addEventListener('click',()=>{
+  logClicks++; clearTimeout(logTimer);
+  logTimer=setTimeout(()=>logClicks=0,1500);
+  if(logClicks>=5){ logClicks=0; openPw(); }
+});
+
+function openPw(){ document.getElementById('pw-ovl').classList.add('open'); document.getElementById('pw-input').value=''; document.getElementById('pw-err').style.display='none'; setTimeout(()=>document.getElementById('pw-input').focus(),100); document.body.style.overflow='hidden'; }
+function closePw(){ document.getElementById('pw-ovl').classList.remove('open'); document.body.style.overflow=''; }
+function checkPw(){
+  if(document.getElementById('pw-input').value===ADMIN_PASSWORD){ closePw(); openAdmin(); }
+  else{ document.getElementById('pw-err').style.display='block'; document.getElementById('pw-input').value=''; document.getElementById('pw-input').focus(); }
+}
+document.getElementById('pw-input').addEventListener('keydown',e=>{ if(e.key==='Enter') checkPw(); });
+
+function openAdmin(){
+  fillAdminFields();
+  document.getElementById('admin-ovl').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAdmin(){ document.getElementById('admin-ovl').classList.remove('open'); document.body.style.overflow=''; }
+
+function showTab(t){
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+t).style.display='block';
+  event.target.classList.add('on');
+}
+
+function fillAdminFields(){
+  // Preise
+  const container = document.getElementById('admin-svc-list');
+  container.innerHTML = D.leistungen.map((s,i)=>`
+    <div class="svc-block">
+      <div class="svc-block-title">${s.num} · ${s.name}</div>
+      <div class="a-grid">
+        <div class="a-field"><label>Preis anzeigen als</label><input id="as-p-${i}" value="${s.pLabel||s.preis+' €'}" placeholder="z.B. 70 € oder Preis auf Anfrage"/></div>
+        <div class="a-field"><label>Einheit</label><input id="as-e-${i}" value="${s.einheit}" placeholder="Fahrzeug"/></div>
+        <div class="a-field full"><label>Beschreibung</label><textarea id="as-d-${i}">${s.desc}</textarea></div>
+      </div>
+    </div>`).join('');
+
+  // Kontakt
+  document.getElementById('a-email').value=D.kontakt.email;
+  document.getElementById('a-tel').value=D.kontakt.tel;
+  document.getElementById('a-insta').value=D.kontakt.instaHandle;
+  document.getElementById('a-insta-url').value=D.kontakt.instaUrl;
+  document.getElementById('a-tiktok').value=D.kontakt.tiktokHandle;
+  document.getElementById('a-tiktok-url').value=D.kontakt.tiktokUrl;
+
+  // Bilder
+  document.getElementById('a-img-hero').value=D.bilder.hero;
+  document.getElementById('prev-hero').style.backgroundImage=`url('${D.bilder.hero}')`;
+  document.getElementById('a-img-ueber').value=D.bilder.ueber;
+  document.getElementById('prev-ueber').style.backgroundImage=`url('${D.bilder.ueber}')`;
+  const galC = document.getElementById('admin-gallery-imgs');
+  galC.innerHTML = D.bilder.galerie.map((url,i)=>`
+    <div class="a-field full" style="margin-bottom:14px">
+      <label>Galerie-Bild ${i+1}</label>
+      <input id="a-gimg-${i}" type="url" value="${url}" oninput="document.getElementById('gprev-${i}').style.backgroundImage='url('+this.value+')'"/>
+      <div class="img-preview" id="gprev-${i}" style="background-image:url('${url}')"></div>
+    </div>`).join('');
+
+  // Bild-Live-Vorschau
+  document.getElementById('a-img-hero').addEventListener('input',function(){ document.getElementById('prev-hero').style.backgroundImage=`url('${this.value}')`; });
+  document.getElementById('a-img-ueber').addEventListener('input',function(){ document.getElementById('prev-ueber').style.backgroundImage=`url('${this.value}')`; });
+
+  // Über uns
+  document.getElementById('a-up1').value=D.ueber.p1;
+  document.getElementById('a-up2').value=D.ueber.p2;
+
+  // Termine
+  renderBlockedList();
+}
+
+function saveAll(){
+  // Leistungen
+  D.leistungen.forEach((s,i)=>{
+    s.pLabel = document.getElementById(`as-p-${i}`).value.trim();
+    s.einheit= document.getElementById(`as-e-${i}`).value.trim();
+    s.desc   = document.getElementById(`as-d-${i}`).value.trim();
+  });
+  // Kontakt
+  D.kontakt.email       = document.getElementById('a-email').value.trim();
+  D.kontakt.tel         = document.getElementById('a-tel').value.trim();
+  D.kontakt.instaHandle = document.getElementById('a-insta').value.trim();
+  D.kontakt.instaUrl    = document.getElementById('a-insta-url').value.trim();
+  D.kontakt.tiktokHandle= document.getElementById('a-tiktok').value.trim();
+  D.kontakt.tiktokUrl   = document.getElementById('a-tiktok-url').value.trim();
+  // Bilder
+  D.bilder.hero  = document.getElementById('a-img-hero').value.trim();
+  D.bilder.ueber = document.getElementById('a-img-ueber').value.trim();
+  D.bilder.galerie = D.bilder.galerie.map((_,i)=>document.getElementById(`a-gimg-${i}`)?.value.trim()||_);
+  // Über uns
+  D.ueber.p1 = document.getElementById('a-up1').value.trim();
+  D.ueber.p2 = document.getElementById('a-up2').value.trim();
+
+  saveData(D);
+  renderPage();
+  const msg=document.getElementById('a-msg'); msg.style.display='inline'; setTimeout(()=>msg.style.display='none',2500);
+}
+
+// ── Termine blockieren ──
+const wdayT=['16:30','17:00','17:30','18:00','18:30','19:00'];
+const wendT =['13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
+
+function loadBlockTimes(){
+  const ds = document.getElementById('block-date').value;
+  if(!ds){ alert('Bitte zuerst ein Datum auswählen.'); return; }
+  const d = new Date(ds); const dw=d.getDay();
+  const slots = (dw===0||dw===6)?wendT:wdayT;
+  const blocked = D.booked[ds]||[];
+  const wrap = document.getElementById('block-times-wrap');
+  wrap.style.display='block';
+  document.getElementById('block-time-checks').innerHTML = slots.map(t=>`
+    <label class="time-check">
+      <input type="checkbox" value="${t}" ${blocked.includes(t)?'checked':''}/>
+      ${t} Uhr
+    </label>`).join('');
+}
+
+function saveBlockedDate(){
+  const ds=document.getElementById('block-date').value;
+  if(!ds) return;
+  const checked=[...document.querySelectorAll('#block-time-checks input:checked')].map(i=>i.value);
+  if(checked.length===0){ delete D.booked[ds]; }
+  else { D.booked[ds]=checked; }
+  saveData(D);
+  renderBlockedList();
+  document.getElementById('block-times-wrap').style.display='none';
+  document.getElementById('block-date').value='';
+}
+
+function renderBlockedList(){
+  const list=document.getElementById('blocked-list');
+  const entries=Object.entries(D.booked).filter(([k,v])=>v.length>0).sort();
+  if(entries.length===0){ list.innerHTML='<p style="font-size:.68rem;color:var(--gray);padding:12px">Keine gesperrten Termine.</p>'; return; }
+  list.innerHTML=entries.map(([ds,times])=>{
+    const d=new Date(ds);
+    const lbl=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    return `<div class="blocked-item"><span><strong>${lbl}</strong> · ${times.join(', ')} Uhr</span><button class="blocked-item-del" onclick="delBlocked('${ds}')">×</button></div>`;
+  }).join('');
+}
+
+function delBlocked(ds){ delete D.booked[ds]; saveData(D); renderBlockedList(); }
+
+// ════════════════════════════════════════════
+// BOOKING SYSTEM
+// ════════════════════════════════════════════
+let bkSvc='',bkPrx='',selDate=null,selTime=null,cY,cM;
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+function openBK(svc,prx){
+  bkSvc=svc; bkPrx=prx; selDate=null; selTime=null;
+  document.getElementById('bk-slbl').textContent=svc;
+  const now=new Date(); cY=now.getFullYear(); cM=now.getMonth();
+  goS(1); renderCal(); openM('m-bk');
+}
+function goS(n){
+  [1,2,3,4].forEach(i=>{ document.getElementById('s'+i).style.display=i===n?'block':'none'; const el=document.getElementById('bs'+i); el.classList.remove('active','done'); if(i<n)el.classList.add('done'); if(i===n)el.classList.add('active'); });
+  if(n===3) renderSum();
+}
+function renderCal(){
+  document.getElementById('cmlbl').textContent=MONTHS[cM]+' '+cY;
+  const g=document.getElementById('cgrid'); g.innerHTML='';
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(d=>{ const e=document.createElement('div'); e.className='cdow'; e.textContent=d; g.appendChild(e); });
+  const first=(new Date(cY,cM,1).getDay()+6)%7, total=new Date(cY,cM+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<first;i++){ const e=document.createElement('div'); e.className='cday empty'; g.appendChild(e); }
+  for(let d=1;d<=total;d++){
+    const date=new Date(cY,cM,d), ds=date.toISOString().split('T')[0], dw=date.getDay();
+    const el=document.createElement('div'); el.className='cday'; el.textContent=d;
+    if(date<today){ el.classList.add('past'); }
+    else{
+      const slots=(dw===0||dw===6)?wendT:wdayT;
+      const bk=D.booked[ds]||[];
+      const isWend=(dw===0||dw===6);
+      if(bk.length>=slots.length){ el.classList.add('full'); }
+      else{ el.classList.add(isWend?'wend':'wday'); el.addEventListener('click',()=>pickDate(date,ds,el,isWend)); }
+    }
+    if(selDate&&ds===selDate.toISOString().split('T')[0]) el.classList.add('sel');
+    g.appendChild(el);
+  }
+}
+function cPrev(){ cM--; if(cM<0){cM=11;cY--;} renderCal(); }
+function cNext(){ cM++; if(cM>11){cM=0;cY++;} renderCal(); }
+function pickDate(date,ds,el,isWend){
+  selDate=date; selTime=null;
+  document.querySelectorAll('.cday').forEach(d=>d.classList.remove('sel')); el.classList.add('sel');
+  const opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  document.getElementById('tnote').textContent=`📅 ${date.toLocaleDateString('de-DE',opts)} · ${isWend?'Sa–So ab 13:00':'Mo–Fr ab 16:30'} – Wähle eine Uhrzeit:`;
+  renderTimes(ds,isWend); goS(2);
+}
+function renderTimes(ds,isWend){
+  const slots=isWend?wendT:wdayT, bk=D.booked[ds]||[];
+  const g=document.getElementById('tgrid'); g.innerHTML='';
+  slots.forEach(t=>{ const el=document.createElement('div'); el.className='ts'; el.textContent=t+' Uhr'; if(bk.includes(t)){ el.classList.add('tb'); }else{ el.classList.add('ta'); el.addEventListener('click',()=>pickTime(t,el)); } g.appendChild(el); });
+  const b=document.getElementById('btnS2'); b.style.opacity='.35'; b.style.pointerEvents='none';
+}
+function pickTime(t,el){ selTime=t; document.querySelectorAll('.ts').forEach(s=>s.classList.remove('tsel')); el.classList.add('tsel'); const b=document.getElementById('btnS2'); b.style.opacity='1'; b.style.pointerEvents='all'; }
+function renderSum(){
+  const opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  document.getElementById('bsum').innerHTML=`<div class="brow"><span class="bk">Leistung</span><span class="bv">${bkSvc}</span></div><div class="brow"><span class="bk">Datum</span><span class="bv">${selDate.toLocaleDateString('de-DE',opts)}</span></div><div class="brow"><span class="bk">Uhrzeit</span><span class="bv">${selTime} Uhr</span></div><div class="brow"><span class="bk">Preis</span><span class="bv">${bkPrx}</span></div>`;
+}
+
+async function submitBK(){
+  const vn=document.getElementById('b-vn').value.trim(), nn=document.getElementById('b-nn').value.trim(),
+        em=document.getElementById('b-em').value.trim(), tel=document.getElementById('b-tel').value.trim(),
+        car=document.getElementById('b-car').value.trim(), note=document.getElementById('b-note').value.trim(),
+        dsgvo=document.getElementById('b-dsgvo').checked;
+  if(!vn||!nn||!em||!tel){ alert('Bitte alle Pflichtfelder (*) ausfüllen.'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ alert('Bitte eine gültige E-Mail-Adresse eingeben.'); return; }
+  if(!dsgvo){ alert('Bitte der Datenschutzerklärung zustimmen.'); return; }
+  const btn=document.getElementById('btnSub');
+  document.getElementById('btnTxt').style.display='none';
+  document.getElementById('btnSpin').style.display='block';
+  btn.disabled=true;
+  const opts={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  // ← Ersetze FORMSPREE_ID_HIER mit deiner Formspree-ID
+  const FURL='https://formspree.io/f/FORMSPREE_ID_HIER';
+  try{
+    const res=await fetch(FURL,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({ _subject:`🚗 Neue Buchung – ${bkSvc}`, name:`${vn} ${nn}`, email:em, telefon:tel, fahrzeug:car||'—', leistung:bkSvc, preis:bkPrx, datum:selDate.toLocaleDateString('de-DE',opts), uhrzeit:selTime+' Uhr', anmerkungen:note||'—' }) });
+    goS(4);
+  }catch(e){ goS(4); }
+  finally{ document.getElementById('btnTxt').style.display='inline'; document.getElementById('btnSpin').style.display='none'; btn.disabled=false; }
+}
+</script>
+</body>
+</html>
